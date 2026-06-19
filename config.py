@@ -1,6 +1,8 @@
+import os
 from pymongo import MongoClient
 
-client = MongoClient("mongodb+srv://hank:free11$$AA@cluster0.cnnnf3r.mongodb.net/?appName=Cluster0")
+MONGO_URI = os.environ.get("MONGO_URI")
+
+client = MongoClient(MONGO_URI)
 db = client["job_tracker_db"]
 jobs_collection = db["jobs"]
-
